@@ -9,8 +9,10 @@
     :root { --ink: #fffdf7; --muted: #c4ccda; --line: rgba(255,255,255,.2); --gold: #ffcb05; --gold-soft: #fff3a3; --violet: #2a75bb; --cyan: #63d8ff; --pink: #e3350d; --panel: rgba(18,35,67,.92); --bg: #0b1830; --danger: #ff6b6b; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--ink); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--ink); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background .55s ease, color .55s ease; }
     body::before { position: fixed; z-index: -1; inset: 0; content: ""; background: radial-gradient(circle at 5% 0%, rgba(255,203,5,.24), transparent 25%), radial-gradient(circle at 92% 8%, rgba(42,117,187,.35), transparent 28%), radial-gradient(circle at 80% 95%, rgba(227,53,13,.2), transparent 31%); }
+    body.mystery-mode { background: #240f26; }
+    body.mystery-mode::before { background: radial-gradient(circle at 10% 0%, rgba(227,53,13,.4), transparent 28%), radial-gradient(circle at 90% 12%, rgba(139,65,190,.48), transparent 32%), radial-gradient(circle at 75% 100%, rgba(255,62,126,.28), transparent 34%); }
     .shell { width: min(115vw, 1488px); margin: auto; padding: 16px 0 28px; zoom: .82; }
     header, .topline, .game-stats, .actions, .mode-header, .level-row { display: flex; align-items: center; }
     header { justify-content: space-between; margin-bottom: 28px; }
@@ -82,6 +84,7 @@
     .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 19px; }
     .back { border: 3px solid var(--gold); background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.18), transparent 28%), repeating-linear-gradient(135deg, #1d5aa1 0 12px, #2a75bb 13px 15px); box-shadow: inset 0 0 0 5px rgba(255,255,255,.14), 0 12px 24px rgba(0,0,0,.28); }
     .mystery-back .back { background: radial-gradient(circle at 50% 42%, rgba(255,203,5,.3), transparent 28%), repeating-linear-gradient(135deg, #bd2b18 0 12px, #e3350d 13px 15px); border-color: #fff; }
+    .mystery-back { animation: mystery-card-pulse 1.7s ease-in-out infinite; }
     .mystery-back .back::before { animation: mystery-pulse 1.7s ease-in-out infinite; }
     .mystery-back.mystery-reveal .back { animation: mystery-back-shock .55s ease both; }
     .back::before { width: 68%; height: 68%; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,203,5,.12), inset 0 0 20px rgba(255,203,5,.18); content: ""; }
@@ -117,6 +120,7 @@
     .secret-card.show { display: block; animation: secret-reveal .8s ease both; }
     .secret-card strong { display: block; margin: 5px 0; color: #fff; font-size: 1.3rem; }
     @keyframes arena-pulse { 0%, 100% { transform: scale(.92); opacity: .48; } 50% { transform: scale(1.04); opacity: .95; } }
+    @keyframes mystery-card-pulse { 0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 8px 15px rgba(227,53,13,.2)); } 50% { transform: translateY(-3px) scale(1.035); filter: drop-shadow(0 0 19px rgba(255,203,5,.58)); } }
     @keyframes mystery-pulse { 0%, 100% { box-shadow: 0 0 0 8px rgba(255,203,5,.12), inset 0 0 20px rgba(255,203,5,.18); } 50% { box-shadow: 0 0 0 14px rgba(255,203,5,.2), 0 0 24px rgba(227,53,13,.62), inset 0 0 28px rgba(255,203,5,.3); } }
     @keyframes mystery-back-shock { 0% { transform: scale(1) rotate(0); } 45% { transform: scale(1.08) rotate(-2deg); } 100% { transform: scale(1) rotate(0); } }
     @keyframes mystery-callout { 0% { opacity: 0; transform: translateY(-5px) scale(.7); } 35% { opacity: 1; transform: translateY(0) scale(1.08); } 100% { opacity: 0; transform: translateY(-12px) scale(1); } }
@@ -154,7 +158,7 @@
         <div class="mode-header"><div><p class="section-label">Active Challenge</p><strong id="modeTitle">Speed Challenge</strong><span class="rule-badge" id="mistakeRuleBadge">No Mistake Limit</span></div><div class="level-row" aria-label="Choose level"><button class="level-button active" data-level="10" type="button">10 Pairs</button><button class="level-button" data-level="15" type="button">15 Pairs</button><button class="level-button" data-level="20" type="button">20 Pairs</button></div></div>
         <div class="topline"><span class="game-label"><span id="levelLabel">10 Pairs</span> · <span id="ruleLabel">Beat The Clock · No Mistake Limit</span></span><div class="game-stats"><span class="stat"><strong id="moves">0</strong> Moves</span><span class="stat"><strong id="mistakes">0</strong> <span id="mistakeStatLabel">Mistakes</span></span><span class="stat"><strong id="timer">0:00</strong> <span id="timerLabel">Left</span></span><span class="stat"><strong id="matches">0</strong> Pairs</span></div></div>
         <div class="board" id="board" aria-label="Face-down matching board"></div>
-        <div class="result-screen" id="resultScreen" aria-live="polite"><div class="result-content"><p class="result-kicker" id="resultKicker">Archive Complete</p><h2 id="resultTitle">You Win!</h2><p class="result-copy" id="resultCopy">Every Mythical Pair Is Secured.</p><div class="reward-card" id="rewardCard"></div><div class="secret-card" id="secretCard"><span>Secret Special Card Unlocked</span><strong>The Astral Null</strong><span>Boss Reward · One Of One</span></div><button class="action" id="playAgainButton" type="button">Play Again</button></div></div>
+        <div class="result-screen" id="resultScreen" aria-live="polite"><div class="result-content"><p class="result-kicker" id="resultKicker">Archive Complete</p><h2 id="resultTitle">You Win!</h2><p class="result-copy" id="resultCopy">Every Mythical Pair Is Secured.</p><div class="reward-card" id="rewardCard"></div><div class="secret-card" id="secretCard"><span>Mythic Boss Reward Verified</span><strong>Saved To Your Collection</strong><span>Artwork, Name, And Stats Matched</span></div><button class="action" id="playAgainButton" type="button">Play Again</button></div></div>
         <div class="actions"><p class="status" id="status" role="status" aria-live="polite">Choose A Challenge, Then Find Every Matching Pair.</p><div><button class="action secondary" id="shuffleButton" type="button">Shuffle Board</button><button class="action" id="newGameButton" type="button">New Game</button></div></div>
       </section>
     </section>
@@ -182,13 +186,19 @@
       { name: 'Zoroark', image: 'assets/zoroark.png', alt: 'Zoroark', stats: [92, 70, 95, 'legendary'], colors: ['#301327', '#8a2d54', '#ee7da7'] },
       { name: 'Sylveon', image: 'assets/sylveon.png', alt: 'Sylveon', stats: [82, 71, 85, 'legendary'], colors: ['#44204d', '#9d4c9e', '#ffb4e7'] }
     ];
-    const bossReward = { name: 'The Astral Null', image: 'assets/mewtwo.png', alt: 'Mewtwo special reward card', stats: [100, 100, 100, 'special'], colors: ['#1e1746', '#6844b8', '#d8b4ff'] };
+    const mythicCreatures = [
+      { name: 'Mew', image: 'assets/mew.png', alt: 'Mew', stats: [100, 100, 100, 'mythic'], colors: ['#321d54', '#8055b5', '#e8b8ff'] },
+      { name: 'Celebi', image: 'assets/celebi.png', alt: 'Celebi', stats: [100, 100, 100, 'mythic'], colors: ['#16483d', '#3caa75', '#a6f5ba'] },
+      { name: 'Jirachi', image: 'assets/jirachi.png', alt: 'Jirachi', stats: [100, 100, 100, 'mythic'], colors: ['#59410b', '#c59322', '#fff09a'] },
+      { name: 'Darkrai', image: 'assets/darkrai.png', alt: 'Darkrai', stats: [90, 90, 125, 'mythic'], colors: ['#1b1836', '#4c285f', '#e25b83'] }
+    ];
+    const bossReward = mythicCreatures[0];
     const modes = {
       speed: { title: 'Speed Challenge', rule: 'Beat The Clock', mistakeLabel: 'No Mistake Limit', mistakes: Infinity },
       perfect: { title: 'Perfect Memory', rule: 'Fixed Board', mistakeLabel: '0 Mistakes Allowed', mistakes: 0 },
       moves: { title: 'Move Challenge', rule: 'Beat Your Best Moves', mistakeLabel: 'No Mistake Limit', mistakes: Infinity },
-      mystery: { title: 'Mystery Match', rule: 'Dramatic Reveal Mode', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, mystery: true },
-      boss: { title: 'Boss Round', rule: 'Secret Reward', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, boss: true }
+      mystery: { title: 'Mystery Match', rule: 'Dramatic Reveal Mode', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, mystery: true, mythic: true },
+      boss: { title: 'Boss Round', rule: 'Secret Reward', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, boss: true, mythic: true }
     };
     const progressKey = 'mythic-match-challenges';
     const collectionKey = 'mythic-match-collection';
@@ -300,11 +310,12 @@
       }
       return shuffle(items);
     }
-    function buildBoard() { board.replaceChildren(); boardCreatures = creatures.slice(0, level); const deck = shuffleForBoard(boardCreatures.flatMap((creature) => [creature, creature])); deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
+    function buildBoard() { board.replaceChildren(); const pool = modes[mode].mythic ? [...creatures, ...mythicCreatures] : creatures; boardCreatures = pool.slice(0, level + (modes[mode].mythic ? mythicCreatures.length : 0)); const deck = shuffleForBoard(boardCreatures.flatMap((creature) => [creature, creature])); deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
     function updateModeUI() {
       const config = modes[mode];
+      document.body.classList.toggle('mystery-mode', mode === 'mystery');
       modeTitle.textContent = config.title;
-      levelLabel.textContent = `${level} Pairs`;
+      levelLabel.textContent = `${level + (config.mythic ? mythicCreatures.length : 0)} Pairs`;
       ruleLabel.textContent = `${config.rule} · ${config.mistakeLabel}`;
       mistakeRuleBadge.textContent = config.mistakeLabel;
       mistakeRuleBadge.classList.toggle('zero', config.mistakes === 0);
@@ -349,6 +360,10 @@
       stopTimer(); gameOver = true; gamePanel.classList.add('complete');
       if (mode === 'moves') { const best = getBestMoves(); if (!best || moves < best) saveValue(`mythic-best-${level}`, moves); }
       if (mode !== 'boss') progress[mode] = true; if (mode === 'boss') progress.boss = true; saveProgress(); updateProgressUI();
+      if (mode === 'boss') {
+        mythicCreatures.forEach((card) => { if (!collection.some((saved) => saved.name === card.name)) collection.push(card); });
+        saveCollection();
+      }
       collectCard(getRewardCard());
       if (mode === 'boss') {
         Object.keys(progress).forEach((key) => { progress[key] = false; });
