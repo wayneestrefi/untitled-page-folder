@@ -265,6 +265,7 @@
     let seconds = 0;
     let timerId = null;
     let boardCreatures = [];
+    let shuffleNextBoard = false;
     let roundId = 0;
 
     function saveProgress() { saveValue(progressKey, JSON.stringify(progress)); }
@@ -330,7 +331,16 @@
       }
       return shuffle(items);
     }
-    function buildBoard() { board.replaceChildren(); const mythicBonus = modes[mode].mythic ? shuffle(mythicCreatures).slice(0, 4) : []; boardCreatures = [...creatures.slice(0, level), ...mythicBonus]; const deck = shuffleForBoard(boardCreatures.flatMap((creature) => [creature, creature])); deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
+    function fixedBoardDeck(cards) {
+      const columns = getBoardColumns();
+      for (let shift = 1; shift < cards.length; shift++) {
+        const offsets = [cards.length - shift, cards.length + shift];
+        const safe = offsets.every((offset) => { const remainder = offset % columns; return remainder !== 0 && remainder !== 1 && remainder !== columns - 1; });
+        if (safe) return [...cards, ...cards.slice(shift), ...cards.slice(0, shift)];
+      }
+      return [...cards, ...cards];
+    }
+    function buildBoard() { board.replaceChildren(); const mythicBonus = modes[mode].mythic ? (shuffleNextBoard ? shuffle(mythicCreatures).slice(0, 4) : mythicCreatures.slice(0, 4)) : []; boardCreatures = [...creatures.slice(0, level), ...mythicBonus]; const fixedDeck = fixedBoardDeck(boardCreatures); const deck = shuffleNextBoard ? shuffleForBoard(fixedDeck) : fixedDeck; shuffleNextBoard = false; deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
     function updateModeUI() {
       const config = modes[mode];
       document.body.classList.toggle('mystery-mode', mode === 'mystery');
@@ -342,7 +352,7 @@
       mistakeStatLabel.textContent = config.mistakes === 0 ? 'Mistakes · Perfect Only' : 'Mistakes';
       timerModeLabel.textContent = mode === 'speed' || mode === 'boss' ? 'left' : 'time';
       if (mode === 'speed' || mode === 'boss') timerLabel.textContent = formatTime(getTimeLimit()); else timerLabel.textContent = '0:00';
-      shuffleButton.textContent = 'Shuffle Board';
+      shuffleButton.textContent = 'Reset Board';
       if (mode === 'moves') status.textContent = getBestMoves() ? `Best For ${level} Pairs: ${getBestMoves()} Moves.` : `Set The First ${level}-Pair Record.`;
       else if (mode === 'mystery') status.textContent = 'Mystery Backs Active, Watch The Dramatic Reveals.';
       else status.textContent = `${config.title}: ${config.mistakeLabel}. Find Every Matching Pair.`;
@@ -385,6 +395,7 @@
         saveCollection();
       }
       collectCard(getRewardCard());
+      shuffleNextBoard = true;
       if (mode === 'boss') {
         Object.keys(progress).forEach((key) => { progress[key] = false; });
         saveProgress(); updateProgressUI();
@@ -407,7 +418,7 @@
     document.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => { if (button.disabled) return; mode = button.dataset.mode; resetGame(); }));
     document.querySelectorAll('[data-level]').forEach((button) => button.addEventListener('click', () => { level = Number(button.dataset.level); resetGame(); }));
     document.querySelector('#newGameButton').addEventListener('click', () => resetGame());
-    shuffleButton.addEventListener('click', () => resetGame('Board Shuffled, New Memory Positions Loaded.'));
+    shuffleButton.addEventListener('click', () => resetGame('Board Reset. Positions Held.'));
     document.querySelector('#playAgainButton').addEventListener('click', () => resetGame());
     updateProgressUI(); renderCollection(); resetGame();
   </script>
