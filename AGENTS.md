@@ -5,3 +5,4 @@ Always make the colors modern and luxurious, sometimes bright and colorful, some
 Always make sure there's a buttery inertia scrolling feature.
 When you click a button, make it look sleek and modern.
 Always make sure no real personal information is included.
+When I tell you to commit, push, and deploy for the first time, automatically commit, push, and deploy after each save unless I explicitly tell you not to.

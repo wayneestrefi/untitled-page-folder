@@ -190,15 +190,34 @@
       { name: 'Mew', image: 'assets/mew.png', alt: 'Mew', stats: [100, 100, 100, 'mythic'], colors: ['#321d54', '#8055b5', '#e8b8ff'] },
       { name: 'Celebi', image: 'assets/celebi.png', alt: 'Celebi', stats: [100, 100, 100, 'mythic'], colors: ['#16483d', '#3caa75', '#a6f5ba'] },
       { name: 'Jirachi', image: 'assets/jirachi.png', alt: 'Jirachi', stats: [100, 100, 100, 'mythic'], colors: ['#59410b', '#c59322', '#fff09a'] },
-      { name: 'Darkrai', image: 'assets/darkrai.png', alt: 'Darkrai', stats: [90, 90, 125, 'mythic'], colors: ['#1b1836', '#4c285f', '#e25b83'] }
+      { name: 'Deoxys', image: 'assets/deoxys.png', alt: 'Deoxys', stats: [150, 50, 150, 'mythic'], colors: ['#4a1834', '#a73d68', '#ff9fc4'] },
+      { name: 'Phione', image: 'assets/phione.png', alt: 'Phione', stats: [80, 80, 80, 'mythic'], colors: ['#123b58', '#2588ae', '#9feaff'] },
+      { name: 'Manaphy', image: 'assets/manaphy.png', alt: 'Manaphy', stats: [100, 100, 100, 'mythic'], colors: ['#12395b', '#267fb4', '#9bdcff'] },
+      { name: 'Darkrai', image: 'assets/darkrai.png', alt: 'Darkrai', stats: [90, 90, 125, 'mythic'], colors: ['#1b1836', '#4c285f', '#e25b83'] },
+      { name: 'Shaymin', image: 'assets/shaymin.png', alt: 'Shaymin', stats: [100, 100, 100, 'mythic'], colors: ['#24452a', '#5b9f53', '#c7f79a'] },
+      { name: 'Arceus', image: 'assets/arceus.png', alt: 'Arceus', stats: [120, 120, 120, 'mythic'], colors: ['#4c3c13', '#b08b2c', '#fff0a1'] },
+      { name: 'Victini', image: 'assets/victini.png', alt: 'Victini', stats: [100, 100, 100, 'mythic'], colors: ['#6a2918', '#c5542c', '#ffb06b'] },
+      { name: 'Keldeo', image: 'assets/keldeo.png', alt: 'Keldeo', stats: [72, 90, 108, 'mythic'], colors: ['#173e58', '#3288aa', '#a9e9ff'] },
+      { name: 'Meloetta', image: 'assets/meloetta.png', alt: 'Meloetta', stats: [77, 77, 90, 'mythic'], colors: ['#4d215b', '#a655aa', '#ffc1f2'] },
+      { name: 'Genesect', image: 'assets/genesect.png', alt: 'Genesect', stats: [120, 95, 99, 'mythic'], colors: ['#25384b', '#4b83a0', '#b3efff'] },
+      { name: 'Diancie', image: 'assets/diancie.png', alt: 'Diancie', stats: [100, 150, 50, 'mythic'], colors: ['#4b234f', '#a54f9c', '#ffb8ea'] },
+      { name: 'Hoopa', image: 'assets/hoopa.png', alt: 'Hoopa', stats: [110, 60, 70, 'mythic'], colors: ['#301b53', '#7541a6', '#d19cff'] },
+      { name: 'Volcanion', image: 'assets/volcanion.png', alt: 'Volcanion', stats: [110, 120, 70, 'mythic'], colors: ['#5a2518', '#b9502c', '#ffb064'] },
+      { name: 'Magearna', image: 'assets/magearna.png', alt: 'Magearna', stats: [95, 115, 65, 'mythic'], colors: ['#3a263b', '#89566e', '#ffc0cb'] },
+      { name: 'Marshadow', image: 'assets/marshadow.png', alt: 'Marshadow', stats: [125, 80, 125, 'mythic'], colors: ['#1e273e', '#405c8a', '#9cc8ff'] },
+      { name: 'Zeraora', image: 'assets/zeraora.png', alt: 'Zeraora', stats: [112, 75, 143, 'mythic'], colors: ['#51400d', '#b0871e', '#ffe36a'] },
+      { name: 'Meltan', image: 'assets/meltan.png', alt: 'Meltan', stats: [65, 65, 34, 'mythic'], colors: ['#34414c', '#78929d', '#d9f8ff'] },
+      { name: 'Melmetal', image: 'assets/melmetal.png', alt: 'Melmetal', stats: [143, 143, 34, 'mythic'], colors: ['#374332', '#718c5b', '#d6f29c'] },
+      { name: 'Zarude', image: 'assets/zarude.png', alt: 'Zarude', stats: [120, 105, 105, 'mythic'], colors: ['#193b2a', '#347d4d', '#a3e58e'] },
+      { name: 'Pecharunt', image: 'assets/pecharunt.png', alt: 'Pecharunt', stats: [88, 160, 88, 'mythic'], colors: ['#421b43', '#9d397c', '#ff9bcf'] }
     ];
-    const bossReward = mythicCreatures[0];
+    const bossReward = mythicCreatures[mythicCreatures.length - 1];
     const modes = {
       speed: { title: 'Speed Challenge', rule: 'Beat The Clock', mistakeLabel: 'No Mistake Limit', mistakes: Infinity },
       perfect: { title: 'Perfect Memory', rule: 'Fixed Board', mistakeLabel: '0 Mistakes Allowed', mistakes: 0 },
       moves: { title: 'Move Challenge', rule: 'Beat Your Best Moves', mistakeLabel: 'No Mistake Limit', mistakes: Infinity },
       mystery: { title: 'Mystery Match', rule: 'Dramatic Reveal Mode', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, mystery: true, mythic: true },
-      boss: { title: 'Boss Round', rule: 'Secret Reward', mistakeLabel: 'No Mistake Limit', mistakes: Infinity, boss: true, mythic: true }
+      boss: { title: 'Boss Round', rule: '90-Second Clock', mistakeLabel: '0 Mistakes Allowed', mistakes: 0, boss: true, mythic: true }
     };
     const progressKey = 'mythic-match-challenges';
     const collectionKey = 'mythic-match-collection';
@@ -246,14 +265,15 @@
     let seconds = 0;
     let timerId = null;
     let boardCreatures = [];
+    let roundId = 0;
 
     function saveProgress() { saveValue(progressKey, JSON.stringify(progress)); }
     function saveCollection() { saveValue(collectionKey, JSON.stringify(collection)); }
     function shuffle(items) { const copy = [...items]; for (let i = copy.length - 1; i > 0; i--) { const randomIndex = Math.floor(Math.random() * (i + 1)); [copy[i], copy[randomIndex]] = [copy[randomIndex], copy[i]]; } return copy; }
     function formatTime(value) { return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`; }
-    function getTimeLimit() { return level * (mode === 'boss' ? 7 : 9); }
+    function getTimeLimit() { return mode === 'boss' ? 90 : level * 9; }
     function getBestMoves() { return Number(readSaved(`mythic-best-${level}`, '0')) || 0; }
-    function startTimer() { if (timerId) return; timerId = setInterval(() => { seconds++; if (mode === 'speed' || mode === 'boss') { const left = Math.max(0, getTimeLimit() - seconds); timerLabel.textContent = formatTime(left); if (left === 0) loseGame('the clock hit zero.'); } else timerLabel.textContent = formatTime(seconds); }, 1000); }
+    function startTimer() { if (timerId) return; const activeRound = roundId; timerId = setInterval(() => { if (activeRound !== roundId) { stopTimer(); return; } seconds++; if (mode === 'speed' || mode === 'boss') { const left = Math.max(0, getTimeLimit() - seconds); timerLabel.textContent = formatTime(left); if (left === 0) loseGame('the clock hit zero.'); } else timerLabel.textContent = formatTime(seconds); }, 1000); }
     function stopTimer() { clearInterval(timerId); timerId = null; }
     function updateProgressUI() {
       ['speed', 'perfect', 'moves', 'mystery'].forEach((name) => { document.querySelector(`#${name}Progress`).textContent = progress[name] ? 'Cleared' : 'Locked'; });
@@ -310,12 +330,12 @@
       }
       return shuffle(items);
     }
-    function buildBoard() { board.replaceChildren(); const pool = modes[mode].mythic ? [...creatures, ...mythicCreatures] : creatures; boardCreatures = pool.slice(0, level + (modes[mode].mythic ? mythicCreatures.length : 0)); const deck = shuffleForBoard(boardCreatures.flatMap((creature) => [creature, creature])); deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
+    function buildBoard() { board.replaceChildren(); const mythicBonus = modes[mode].mythic ? shuffle(mythicCreatures).slice(0, 4) : []; boardCreatures = [...creatures.slice(0, level), ...mythicBonus]; const deck = shuffleForBoard(boardCreatures.flatMap((creature) => [creature, creature])); deck.forEach((creature, index) => board.append(makePiece(creature, index))); }
     function updateModeUI() {
       const config = modes[mode];
       document.body.classList.toggle('mystery-mode', mode === 'mystery');
       modeTitle.textContent = config.title;
-      levelLabel.textContent = `${level + (config.mythic ? mythicCreatures.length : 0)} Pairs`;
+      levelLabel.textContent = `${level + (config.mythic ? 4 : 0)} Pairs`;
       ruleLabel.textContent = `${config.rule} · ${config.mistakeLabel}`;
       mistakeRuleBadge.textContent = config.mistakeLabel;
       mistakeRuleBadge.classList.toggle('zero', config.mistakes === 0);
@@ -331,7 +351,7 @@
       updateProgressUI();
     }
     function resetGame(message) {
-      stopTimer(); firstCard = null; secondCard = null; locked = false; gameOver = false; gameStarted = false; moves = 0; mistakes = 0; matches = 0; combo = 0; seconds = 0;
+      stopTimer(); roundId++; firstCard = null; secondCard = null; locked = false; gameOver = false; gameStarted = false; moves = 0; mistakes = 0; matches = 0; combo = 0; seconds = 0;
       movesLabel.textContent = '0'; mistakesLabel.textContent = '0'; matchesLabel.textContent = '0'; gamePanel.classList.remove('complete'); resultScreen.classList.remove('show'); secretCard.classList.remove('show'); rewardCard.classList.remove('show');
       updateModeUI(); if (message) status.textContent = message; buildBoard();
     }
